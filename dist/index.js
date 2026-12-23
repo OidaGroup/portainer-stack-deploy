@@ -40684,7 +40684,7 @@ class PortainerApi {
         return this.request('/stacks', { method: 'GET' });
     }
     async createStack(params, body) {
-        const path = body?.swarmID ? '/stacks/create/swarm/string' : '/stacks/create/standalone/string';
+        const path = body?.SwarmID ? '/stacks/create/swarm/string' : '/stacks/create/standalone/string';
         await this.request(path, { method: 'POST', body: JSON.stringify(body) }, params);
     }
     async updateStack(id, params, body) {
@@ -40749,10 +40749,10 @@ async function deployStack({ portainerHost, username, password, swarmId, endpoin
             info(`Found existing stack with name: ${stackName}`);
             info('Updating existing stack...');
             await portainerApi.updateStack(existingStack.Id, { endpointId: existingStack.EndpointId }, {
-                env: existingStack.Env,
-                stackFileContent: stackDefinitionToDeploy,
-                prune: pruneStack ?? false,
-                pullImage: pullImage ?? false
+                Env: existingStack.Env,
+                StackFileContent: stackDefinitionToDeploy,
+                Prune: pruneStack ?? false,
+                PullImage: pullImage ?? false
             });
             info('Successfully updated existing stack');
         }
@@ -40762,9 +40762,9 @@ async function deployStack({ portainerHost, username, password, swarmId, endpoin
             }
             info('Deploying new stack...');
             await portainerApi.createStack({ type: swarmId ? StackType.SWARM : StackType.COMPOSE, method: 'string', endpointId }, {
-                name: stackName,
-                stackFileContent: stackDefinitionToDeploy,
-                swarmID: swarmId ? swarmId : undefined
+                Name: stackName,
+                StackFileContent: stackDefinitionToDeploy,
+                SwarmID: swarmId ? swarmId : undefined
             });
             info(`Successfully created new stack with name: ${stackName}`);
         }

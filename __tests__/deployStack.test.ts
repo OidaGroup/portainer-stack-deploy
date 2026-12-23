@@ -43,10 +43,10 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .post('/stacks/create/swarm/string', {
-        name: 'new-stack-name',
-        stackFileContent:
+        Name: 'new-stack-name',
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/username/repo:sha-0142c14\n    deploy:\n      update_config:\n        order: start-first\n",
-        swarmID: 's4ny2nh7qt8lluhvddeu9ulwl'
+        SwarmID: 's4ny2nh7qt8lluhvddeu9ulwl'
       })
       .query({ type: 1, method: 'string', endpointId: 1 })
       .reply(200)
@@ -70,8 +70,8 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .post('/stacks/create/standalone/string', {
-        name: 'new-compose-stack-name',
-        stackFileContent:
+        Name: 'new-compose-stack-name',
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/username/repo:sha-0142c14\n    deploy:\n      update_config:\n        order: start-first\n"
       })
       .query({ type: 2, method: 'string', endpointId: 1 })
@@ -95,9 +95,9 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .put('/stacks/2', {
-        prune: false,
-        pullImage: false,
-        stackFileContent:
+        Prune: false,
+        PullImage: false,
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/username/repo:sha-0142c14\n    deploy:\n      update_config:\n        order: start-first\n"
       })
       .query({ endpointId: 1 })
@@ -121,10 +121,10 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .put('/stacks/3', {
-        env: [{ name: 'keyName', value: 'value1' }],
-        prune: false,
-        pullImage: false,
-        stackFileContent:
+        Env: [{ name: 'keyName', value: 'value1' }],
+        Prune: false,
+        PullImage: false,
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/username/repo:sha-0142c14\n    deploy:\n      update_config:\n        order: start-first\n"
       })
       .query({ endpointId: 1 })
@@ -148,8 +148,8 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .post('/stacks/create/standalone/string', {
-        name: 'new-stack-name',
-        stackFileContent:
+        Name: 'new-stack-name',
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/username/repo:sha-0142c14\n    deploy:\n      update_config:\n        order: start-first\n"
       })
       .query({ type: 2, method: 'string', endpointId: 2 })
@@ -173,8 +173,8 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .post('/stacks/create/standalone/string', {
-        name: 'new-stack-name',
-        stackFileContent:
+        Name: 'new-stack-name',
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/username/repo:latest\n    deploy:\n      update_config:\n        order: start-first\n"
       })
       .query({ type: 2, method: 'string', endpointId: 1 })
@@ -197,8 +197,8 @@ describe('deployStack', () => {
       .matchHeader('authorization', 'Bearer token')
       .matchHeader('content-type', 'application/json')
       .post('/stacks/create/standalone/string', {
-        name: 'new-stack-name',
-        stackFileContent:
+        Name: 'new-stack-name',
+        StackFileContent:
           "version: '3.7'\n\nservices:\n  server:\n    image: ghcr.io/testUsername/repo:latest\n    deploy:\n      update_config:\n        order: start-first\n"
       })
       .query({ type: 2, method: 'string', endpointId: 1 })

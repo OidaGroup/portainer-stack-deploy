@@ -13,13 +13,13 @@ type StackData = {
 }
 
 type CreateStackParams = { type: number; method: string; endpointId: EndpointId }
-type CreateStackBody = { name: string; stackFileContent: string; swarmID?: string }
+type CreateStackBody = { Name: string; StackFileContent: string; SwarmID?: string }
 type UpdateStackParams = { endpointId: EndpointId }
 type UpdateStackBody = {
-  env: EnvVariables
-  stackFileContent?: string
-  prune: boolean
-  pullImage: boolean
+  Env: EnvVariables
+  StackFileContent?: string
+  Prune: boolean
+  PullImage: boolean
 }
 
 type QueryParams = Record<string, string | number | boolean | undefined>
@@ -117,7 +117,7 @@ export class PortainerApi {
   }
 
   async createStack(params: CreateStackParams, body: CreateStackBody): Promise<void> {
-    const path = body?.swarmID ? '/stacks/create/swarm/string' : '/stacks/create/standalone/string'
+    const path = body?.SwarmID ? '/stacks/create/swarm/string' : '/stacks/create/standalone/string'
     await this.request<void>(path, { method: 'POST', body: JSON.stringify(body) }, params)
   }
 

@@ -93,10 +93,10 @@ export async function deployStack({
         existingStack.Id,
         { endpointId: existingStack.EndpointId },
         {
-          env: existingStack.Env,
-          stackFileContent: stackDefinitionToDeploy,
-          prune: pruneStack ?? false,
-          pullImage: pullImage ?? false
+          Env: existingStack.Env,
+          StackFileContent: stackDefinitionToDeploy,
+          Prune: pruneStack ?? false,
+          PullImage: pullImage ?? false
         }
       )
       info('Successfully updated existing stack')
@@ -110,9 +110,9 @@ export async function deployStack({
       await portainerApi.createStack(
         { type: swarmId ? StackType.SWARM : StackType.COMPOSE, method: 'string', endpointId },
         {
-          name: stackName,
-          stackFileContent: stackDefinitionToDeploy,
-          swarmID: swarmId ? swarmId : undefined
+          Name: stackName,
+          StackFileContent: stackDefinitionToDeploy,
+          SwarmID: swarmId ? swarmId : undefined
         }
       )
       info(`Successfully created new stack with name: ${stackName}`)
